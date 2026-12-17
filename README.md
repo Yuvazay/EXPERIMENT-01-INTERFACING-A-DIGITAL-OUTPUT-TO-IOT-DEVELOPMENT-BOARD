@@ -1,14 +1,5 @@
 # EXPERIMENT-01-INTERFACING-A-DIGITAL-OUTPUT-TO-IOT-DEVELOPMENT-BOARD
 
-
-**DATE:**
-
-**NAME:**
-
-**ROLL NO:**
-
-**DEPARTMENT:**
-
 ## Aim
 
 To Interface a Digital output (LED) to ARM IOT development board and write a program to blink an LED.
@@ -91,18 +82,29 @@ With its power-efficient design, built-in LoRaWAN support, and flexible communic
 
 14.  After the file download is complete, switch your board to run mode and press the reset button to see the output
 
-
-
-
-
-
 ## STM 32 CUBE PROGRAM
-
 ```
-// Your STM 32 CUBE Program code here
-```
+#include "main.h"
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+int main(void)
+{
+ HAL_Init();
+  SystemClock_Config();
+  MX_GPIO_Init();
+  while (1)
+  {
+	  HAL_GPIO_WritePin(GPIOA,GPIO_PIN_0,GPIO_PIN_SET);
+	  HAL_Delay(2000);
+	  HAL_GPIO_WritePin(GPIOA,GPIO_PIN_0,GPIO_PIN_RESET);
+	  HAL_Delay(2000);
+  }
 
+}
+```
 ## OUTPUT
+<img width="5712" height="4284" alt="IMG_6698" src="https://github.com/user-attachments/assets/fbcff7fd-f7d2-4850-8323-e07f49f583f8" />
+<img width="5712" height="4284" alt="IMG_6699" src="https://github.com/user-attachments/assets/865c1e3f-e593-48ab-b9bb-455b9a2326ab" />
 
 ## Result
 
